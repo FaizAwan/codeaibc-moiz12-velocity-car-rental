@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>VELOCITY — Car Rental Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0b0d0a;--panel:#141713;--panel2:#1b1f19;--ink:#f4f6ef;--muted:#a9b2a2;
+--lime:#c8f542;--lime2:#9fd41f;--dark:#0b0d0a;--line:rgba(200,245,66,.22);
+--card:#151814;--shadow:0 24px 60px rgba(0,0,0,.45)
+}
+@media(prefers-color-scheme:light){
+:root{--bg:#eef1e6;--panel:#fff;--panel2:#f7f9f0;--ink:#141712;--muted:#5c6656;--card:#fff;--line:rgba(20,30,10,.14);--shadow:0 24px 50px rgba(40,60,20,.15)}
+}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip;max-width:100%}body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1240px,92%);margin:auto}
+h1,h2,.anton{font-family:Anton,Archivo,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;line-height:.95}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--lime2);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem}
+@media(prefers-color-scheme:dark){.eyebrow{color:var(--lime)}}
+.eyebrow:before{content:"";width:34px;height:3px;background:var(--lime);transform:skewX(-24deg)}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;width:100%;z-index:50;background:rgba(8,10,7,.82);backdrop-filter:blur(14px);color:#f4f6ef;border-bottom:1px solid rgba(255,255,255,.08)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:Anton,Archivo,sans-serif;font-size:1.55rem;letter-spacing:.06em}
+.logo i{width:38px;height:38px;background:var(--lime);color:#111;display:grid;place-items:center;font-style:normal;transform:skewX(-12deg);border-radius:6px}
+.logo span{color:var(--lime)}
+.links{display:flex;gap:28px;font-weight:700;font-size:.92rem}
+.links a{padding:10px 2px;opacity:.88}.links a:hover{opacity:1;color:var(--lime)}
+.call{background:var(--lime);color:#111!important;font-weight:900;padding:12px 20px!important;border-radius:999px;opacity:1!important}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;width:44px;height:44px;font-size:1.2rem}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,4,.92) 0%,rgba(5,7,4,.62) 46%,rgba(5,7,4,.08) 78%),linear-gradient(0deg,rgba(5,7,4,.94),transparent 48%)}
+.hero-in{padding:150px 0 0;width:min(1240px,92%);margin:auto}
+.hero h1{font-size:clamp(3.4rem,9vw,8.2rem);max-width:900px;margin:18px 0}
+.hero h1 em{font-style:normal;color:var(--lime);-webkit-text-stroke:0}
+.hero p.lead{max-width:560px;font-size:clamp(1rem,2vw,1.22rem);line-height:1.65;color:#e6ebdd}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:900;border:2px solid transparent;transition:.25s}
+.btn-lime{background:var(--lime);color:#111}.btn-lime:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(200,245,66,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(0,0,0,.25)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+/* booking bar */
+.bookbar{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;transform:translateY(44px);position:relative;z-index:5}
+.field label{display:block;font-size:.7rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 7px 4px}
+.field select,.field input{width:100%;min-height:52px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:700}
+.bookbar .btn{align-self:end;white-space:nowrap}
+/* stats strip */
+.strip{margin-top:96px;background:var(--lime);color:#111;transform:rotate(-1.1deg);overflow:hidden;width:100%}
+.strip-track{display:flex;gap:0;width:max-content;animation:roll 26s linear infinite;padding:13px 0;font-family:Anton,Archivo,sans-serif;font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase}
+.strip-track span{padding:0 26px;white-space:nowrap}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip-track{animation:none}html{scroll-behavior:auto}}
+/* sections */
+section{padding:96px 0 10px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.4rem,5.5vw,4.4rem);margin-top:14px}
+.sec-head h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--lime2)}
+.sec-head p{max-width:430px;color:var(--muted);line-height:1.65}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{min-height:44px;padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:800}
+.chip.active{background:var(--lime);color:#111;border-color:var(--lime)}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.3s}
+.car:hover{transform:translateY(-6px)}
+.car.hide{display:none}
+.car .ph{position:relative;height:215px;overflow:hidden}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.car:hover .ph img{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;background:var(--lime);color:#111;font-weight:900;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.car .body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.car h3{font-size:1.35rem;font-weight:900}
+.specs{display:flex;gap:8px;flex-wrap:wrap}
+.specs span{font-size:.8rem;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.car .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px}
+.price{font-family:Anton,Archivo,sans-serif;font-size:1.5rem}.price small{font-family:Archivo;font-size:.78rem;color:var(--muted);font-weight:700}
+.rent{background:#111;color:var(--lime);border:none;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:900}
+@media(prefers-color-scheme:light){.rent{background:#141712}}
+.rent:hover{background:var(--lime);color:#111}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+.calc-card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+.calc-card h3{font-family:Anton,Archivo,sans-serif;font-size:1.9rem;text-transform:uppercase;margin-bottom:6px}
+.calc-card .sub{color:var(--muted);line-height:1.6;margin-bottom:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.extras{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.extra{min-height:46px;padding:11px 16px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font-weight:800}
+.extra.on{background:var(--lime);color:#111;border-style:solid;border-color:var(--lime)}
+.slip{background:#101208;color:#f4f6ef;border-radius:28px;padding:32px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.slip:before{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border:34px solid rgba(200,245,66,.16);border-radius:50%}
+.slip h3{font-family:Anton,Archivo,sans-serif;font-size:1.9rem;text-transform:uppercase}
+.slip .carname{color:var(--lime);font-weight:900;font-size:1.15rem;margin:8px 0 20px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:.96rem}
+.line b{white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:center;margin:20px 0 22px}
+.total span{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#c9d2bd}
+.total strong{font-family:Anton,Archivo,sans-serif;font-size:2.5rem;color:var(--lime)}
+.slip .btn{width:100%}
+.note{font-size:.83rem;color:#aeb8a2;margin-top:14px;line-height:1.55;position:relative}
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+.svc .num{font-family:Anton,Archivo,sans-serif;font-size:2.6rem;color:transparent;-webkit-text-stroke:1.6px var(--lime2)}
+.svc h3{margin:14px 0 9px;font-size:1.12rem}
+.svc p{color:var(--muted);line-height:1.62;font-size:.94rem}
+/* experience split */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+.split .img{border-radius:28px;overflow:hidden;min-height:480px;position:relative;box-shadow:var(--shadow)}
+.split .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .img figcaption{position:absolute;left:20px;bottom:20px;background:rgba(8,10,7,.82);color:#fff;padding:14px 18px;border-radius:16px;font-weight:800;backdrop-filter:blur(8px)}
+.split h2{font-size:clamp(2.3rem,5vw,4rem);margin:14px 0 16px}
+.split p{color:var(--muted);line-height:1.7;margin-bottom:18px}
+.checks{list-style:none;display:grid;gap:12px;margin:22px 0 30px}
+.checks li{display:flex;gap:12px;font-weight:700;line-height:1.5}
+.checks li:before{content:"✓";flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;background:var(--lime);color:#111;border-radius:50%;font-weight:900}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border-top:4px solid var(--lime);background:var(--panel);border-radius:0 0 22px 22px;padding:28px 24px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step b{font-family:Anton,Archivo,sans-serif;font-size:1.5rem;text-transform:uppercase;display:block;margin-bottom:10px}
+.step p{color:var(--muted);line-height:1.65}
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
+.stars{color:var(--lime2);letter-spacing:3px;font-size:1.05rem}
+.review p{line-height:1.68;margin:14px 0 20px}
+.review .who{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:900}
+.who small{display:block;color:var(--muted)}
+/* faq */
+.faq{max-width:840px;margin:auto}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;padding:4px 22px}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:900;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.5rem;color:var(--lime2)}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);line-height:1.68;padding:0 0 20px}
+/* cta + footer */
+.cta{margin:96px 0 0;background:var(--lime);color:#111;border-radius:32px;padding:clamp(34px,6vw,64px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:640px}
+.cta p{font-weight:700;margin-top:12px}
+.cta .btn{background:#111;color:var(--lime)}
+footer{margin-top:90px;background:#080a07;color:#cfd8c4;padding:64px 0 34px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px}
+footer h4{color:#fff;margin-bottom:16px;font-size:1rem}
+footer a{display:block;padding:7px 0;opacity:.85}footer a:hover{color:var(--lime);opacity:1}
+footer p{line-height:1.65;opacity:.85;max-width:320px}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.88rem;opacity:.8}
+.toast{opacity:0;pointer-events:none;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:#111;color:var(--lime);font-weight:900;padding:15px 24px;border-radius:999px;z-index:99;transition:.35s;box-shadow:var(--shadow);max-width:92%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:1;transform:none;transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:980px){
+.fleet,.services{grid-template-columns:repeat(2,1fr)}
+.calc,.split{grid-template-columns:1fr}
+.bookbar{grid-template-columns:1fr 1fr}
+.foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+.links{display:none;position:absolute;top:100%;left:0;right:0;background:#0b0d0a;flex-direction:column;padding:14px 5%;gap:4px}
+.links.open{display:flex}
+.burger{display:grid;place-items:center}
+.hero-in{padding-top:120px}
+.bookbar{grid-template-columns:1fr;transform:translateY(34px)}
+.fleet,.services,.steps,.reviews{grid-template-columns:1fr}
+.grid2{grid-template-columns:1fr}
+section{padding-top:72px}
+.split .img{min-height:340px}
+.foot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap navin">
+  <a class="logo" href="#top"><i>V</i>VELO<span>CITY</span></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <div class="links" id="links">
+    <a href="#fleet">Fleet</a><a href="#book">Book</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+    <a class="call" href="tel:+923000000000">Call to Book</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="assets/img1.jpg" alt="Black luxury sports car driving through city lights at night"></div>
+  <div class="hero-in">
+    <span class="eyebrow">Premium Car Rental</span>
+    <h1>Your road.<br>Your rules.<br><em>Your ride.</em></h1>
+    <p class="lead">From city compacts to head-turning sports cars — clean, insured and ready when you are. Pick a car, pick your dates, and drive away in minutes.</p>
+    <div class="hero-cta">
+      <a class="btn btn-lime" href="#fleet">Browse the Fleet ↓</a>
+      <a class="btn btn-ghost" href="#book">Get Instant Price</a>
+    </div>
+    <form class="bookbar" id="quickForm">
+      <div class="field"><label for="qCar">Choose your car</label>
+        <select id="qCar"></select></div>
+      <div class="field"><label for="qFrom">Pickup date</label><input type="date" id="qFrom" required></div>
+      <div class="field"><label for="qTo">Return date</label><input type="date" id="qTo" required></div>
+      <button class="btn btn-lime" type="submit">Check Price →</button>
+    </form>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
+
+<main class="wrap">
+
+<section id="fleet">
+  <div class="sec-head reveal">
+    <div><span class="eyebrow">The Fleet</span><h2>Pick your <em>machine</em></h2></div>
+    <p>Every car is deep-cleaned, fuel-checked and serviced before handover. Transparent daily rates — no hidden charges, ever.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="fleet" id="fleetGrid"></div>
+</section>
+
+<section id="book">
+  <div class="sec-head reveal">
+    <div><span class="eyebrow">Instant Quote</span><h2>Book in <em>60 seconds</em></h2></div>
+    <p>Choose your car and dates, add extras if you like, and your price updates live. Then send the booking slip straight to us.</p>
+  </div>
+  <div class="calc">
+    <div class="calc-card reveal">
+      <h3>Your trip</h3>
+      <p class="sub">Free cancellation up to 24 hours before pickup. Unlimited city kilometres on every rental.</p>
+      <div class="grid2">
+        <div class="field"><label for="bCar">Car</label><select id="bCar"></select></div>
+        <div class="field"><label for="bCity">Pickup city</label>
+          <select id="bCity"><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option></select></div>
+        <div class="field"><label for="bFrom">Pickup date</label><input type="date" id="bFrom"></div>
+        <div class="field"><label for="bTo">Return date</label><input type="date" id="bTo"></div>
+        <div class="field"><label for="bName">Your name</label><input type="text" id="bName" placeholder="e.g. Ahmed Khan" autocomplete="name"></div>
+        <div class="field"><label for="bPhone">Phone / WhatsApp</label><input type="tel" id="bPhone" placeholder="03xx xxxxxxx" autocomplete="tel"></div>
+      </div>
+      <div class="extras" id="extras"></div>
+    </div>
+    <aside class="slip reveal" aria-live="polite">
+      <h3>Booking slip</h3>
+      <div class="carname" id="sCar">—</div>
+      <div class="line"><span>Pickup</span><b id="sFrom">—</b></div>
+      <div class="line"><span>Return</span><b id="sTo">—</b></div>
+      <div class="line"><span>Duration</span><b id="sDays">—</b></div>
+      <div class="line"><span>Daily rate</span><b id="sRate">—</b></div>
+      <div class="line"><span>Extras</span><b id="sExtras">Rs 0</b></div>
+      <div class="line"><span>Refundable deposit</span><b id="sDeposit">—</b></div>
+      <div class="total"><span>Total to pay</span><strong id="sTotal">Rs 0</strong></div>
+      <button class="btn btn-lime" id="sendBtn" type="button">Copy Booking Slip</button>
+      <p class="note">Copy the slip and send it on WhatsApp to confirm. Deposit is fully refundable on return. CNIC + valid driving licence required at pickup.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="services">
+  <div class="sec-head reveal">
+    <div><span class="eyebrow">Why Velocity</span><h2>Built for <em>drivers</em></h2></div>
+    <p>Renting a car should feel as good as driving one. Here is what comes standard with every single booking.</p>
+  </div>
+  <div class="services">
+    <article class="svc reveal"><div class="num">01</div><h3>Doorstep Delivery</h3><p>We bring the car to your home, office or airport terminal — and collect it when you are done.</p></article>
+    <article class="svc reveal"><div class="num">02</div><h3>Full Insurance</h3><p>Comprehensive cover and 24/7 roadside assistance included in every rate. Drive worry-free.</p></article>
+    <article class="svc reveal"><div class="num">03</div><h3>Chauffeur Option</h3><p>Prefer to relax? Add a professional, uniformed driver for weddings, events and business trips.</p></article>
+    <article class="svc reveal"><div class="num">04</div><h3>No Hidden Fees</h3><p>The price on your slip is the price you pay. Fuel policy and deposit explained upfront.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <figure class="img reveal"><img src="assets/img2.jpg" alt="Luxury car interior with steering wheel and dashboard">
+      <figcaption>Cleaned &amp; sanitised before every trip</figcaption></figure>
+    <div class="reveal">
+      <span class="eyebrow">The Experience</span>
+      <h2>Step in.<br>Start up.<br>Stand out.</h2>
+      <p>Wedding, road trip, business meeting or just a weekend escape — the right car changes the whole day. Our fleet is maintained by certified mechanics and detailed inside-out before every handover.</p>
+      <ul class="checks">
+        <li>Latest models with automatic transmission &amp; climate control</li>
+        <li>Free extra driver on rentals of 3 days or more</li>
+        <li>Airport pickup &amp; drop-off, day or night</li>
+        <li>Weekly &amp; monthly plans with up to 30% savings</li>
+      </ul>
+      <a class="btn btn-lime" href="#fleet">See Available Cars</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head reveal">
+    <div><span class="eyebrow">How It Works</span><h2>Three steps to <em>the road</em></h2></div>
+  </div>
+  <div class="steps">
+    <article class="step reveal"><b>1 · Choose</b><p>Browse the fleet, filter by type and pick the car that fits your trip and budget.</p></article>
+    <article class="step reveal"><b>2 · Book</b><p>Select dates, add extras and copy your booking slip. We confirm within minutes on WhatsApp.</p></article>
+    <article class="step reveal"><b>3 · Drive</b><p>Show your CNIC and licence at pickup — or we deliver to your door. Keys in hand, road ahead.</p></article>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="sec-head reveal">
+    <div><span class="eyebrow">Customer Stories</span><h2>Drivers <em>love us</em></h2></div>
+    <p>Rated 4.9 out of 5 from thousands of completed rentals across Pakistan.</p>
+  </div>
+  <div class="reviews">
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Booked the SUV for a family trip to Murree. Car was spotless, delivered to my door on time, and the return was just as easy.”</p><div class="who"><span class="avatar">AK</span><div><b>Ahmed Khan</b><small>Islamabad · Family SUV</small></div></div></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“The sports coupe turned every head at my brother's wedding. Fair price, zero hidden charges, great support on WhatsApp.”</p><div class="who"><span class="avatar">SM</span><div><b>Sara Malik</b><small>Lahore · Sports Coupe</small></div></div></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“I rent the executive sedan every month for client meetings. Always on time, always clean. My go-to rental company now.”</p><div class="who"><span class="avatar">BR</span><div><b>Bilal Raza</b><small>Karachi · Executive Sedan</small></div></div></article>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="sec-head reveal" style="justify-content:center;text-align:center">
+    <div><span class="eyebrow">Good To Know</span><h2>Questions, <em>answered</em></h2></div>
+  </div>
+  <div class="faq">
+    <details><summary>What documents do I need to rent?</summary><p>A valid CNIC and driving licence. For luxury and sports cars, a refundable security deposit is also required — the exact amount is shown on your booking slip.</p></details>
+    <details><summary>Is fuel included in the price?</summary><p>Cars are handed over with a noted fuel level and should be returned at the same level. A full-tank option can be added so you never worry about refuelling.</p></details>
+    <details><summary>Can I take the car to another city?</summary><p>Yes. Intercity travel is allowed on all cars — just mention your destination when booking so we can prepare the paperwork.</p></details>
+    <details><summary>What if I need to cancel?</summary><p>Cancellation is completely free up to 24 hours before pickup. Later cancellations may incur a one-day charge.</p></details>
+    <details><summary>Do you offer long-term rentals?</summary><p>Weekly plans save 15% and monthly plans save up to 30%, with free maintenance and a replacement car if yours ever needs service.</p></details>
+  </div>
+</section>
+
+<div class="cta reveal">
+  <div><h2>The road is calling.</h2><p>Book today and get free doorstep delivery on your first rental.</p></div>
+  <a class="btn" href="#book">Book Your Car →</a>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="#top" style="color:#fff"><i>V</i>VELO<span>CITY</span></a>
+      <p style="margin-top:16px">Premium car rental with transparent pricing, doorstep delivery and a fleet for every journey.</p></div>
+    <div><h4>Fleet</h4><a href="#fleet">Compact Cars</a><a href="#fleet">Sedans</a><a href="#fleet">SUVs</a><a href="#fleet">Sports &amp; Luxury</a></div>
+    <div><h4>Company</h4><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#book">Book Now</a></div>
+    <div><h4>Contact</h4><a href="tel:+923000000000">+92 300 0000000</a><a href="mailto:hello@velocityrentals.pk">hello@velocityrentals.pk</a><a href="#book">Karachi · Lahore · Islamabad</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Velocity Car Rentals. All rights reserved.</span><span>Drive safe. Drive Velocity.</span></div>
+</div></footer>
+
+<div class="toast" id="toast">Booking slip copied — send it on WhatsApp to confirm.</div>
+
+<script>
+var CARS=[
+{id:"compact",name:"City Compact",type:"Compact",img:"assets/img3.jpg",alt:"Compact hatchback parked on a city street",price:6500,deposit:20000,specs:["5 Seats","Automatic","Petrol","AC"]},
+{id:"sedan",name:"Executive Sedan",type:"Sedan",img:"assets/img4.jpg",alt:"Silver luxury sedan driving on a winding road at sunset",price:14000,deposit:50000,specs:["5 Seats","Automatic","Leather","Cruise Control"]},
+{id:"suv",name:"Family SUV",type:"SUV",img:"assets/img5.jpg",alt:"White seven-seat SUV in a studio",price:18500,deposit:60000,specs:["7 Seats","Automatic","4x4","Large Boot"]},
+{id:"sports",name:"Sports Coupe",type:"Sports",img:"assets/img6.jpg",alt:"Red sports car on a mountain road",price:45000,deposit:200000,specs:["2 Seats","Paddle Shift","Turbo","Sport Mode"]},
+{id:"convertible",name:"Convertible Roadster",type:"Sports",img:"assets/img7.jpg",alt:"Green convertible driving along a coastal road",price:38000,deposit:150000,specs:["4 Seats","Soft Top","Automatic","Premium Audio"]},
+{id:"van",name:"Luxury Van",type:"Van",img:"assets/img8.jpg",alt:"Black luxury passenger van in a studio",price:22000,deposit:80000,specs:["8 Seats","Captain Chairs","Automatic","Dual AC"]}
+];
+var EXTRAS=[
+{id:"driver",name:"Chauffeur Driver",price:4000},
+{id:"gps",name:"GPS Navigation",price:800},
+{id:"seat",name:"Child Seat",price:600},
+{id:"fuel",name:"Full Tank Fuel",price:9000}
+];
+function rs(n){return "Rs "+n.toLocaleString("en-PK")}
+function $(id){return document.getElementById(id)}
+
+/* strip */
+var words="Unlimited City KM ✦ Free Cancellation ✦ Doorstep Delivery ✦ Full Insurance ✦ 24/7 Support ✦ ";
+$("strip").innerHTML="<span>"+words.repeat(3)+"</span><span>"+words.repeat(3)+"</span>";
+
+/* fleet */
+var types=["All"].concat(CARS.map(function(c){return c.type}).filter(function(v,i,a){return a.indexOf(v)===i}));
+$("filters").innerHTML=types.map(function(t,i){return '<button class="chip'+(i===0?" active":"")+'" data-type="'+t+'">'+t+'</button>'}).join("");
+$("fleetGrid").innerHTML=CARS.map(function(c){
+ return '<article class="car reveal" data-type="'+c.type+'"><div class="ph"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"><span class="tag">'+c.type+'</span></div>'+
+ '<div class="body"><h3>'+c.name+'</h3><div class="specs">'+c.specs.map(function(s){return "<span>"+s+"</span>"}).join("")+'</div>'+
+ '<div class="row"><div class="price">'+rs(c.price)+' <small>/ day</small></div>'+
+ '<button class="rent" data-car="'+c.id+'">Rent This</button></div></div></article>';
+}).join("");
+$("filters").addEventListener("click",function(e){
+ var b=e.target.closest(".chip");if(!b)return;
+ document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("active")});
+ b.classList.add("active");
+ document.querySelectorAll(".car").forEach(function(card){
+   card.classList.toggle("hide",b.dataset.type!=="All"&&card.dataset.type!==b.dataset.type);
+ });
+});
+
+/* selects + extras */
+var opts=CARS.map(function(c){return '<option value="'+c.id+'">'+c.name+" — "+rs(c.price)+"/day</option>"}).join("");
+$("qCar").innerHTML=opts;$("bCar").innerHTML=opts;
+$("extras").innerHTML=EXTRAS.map(function(x){
+ return '<button type="button" class="extra" data-id="'+x.id+'" aria-pressed="false">+ '+x.name+" · "+rs(x.price)+"</button>";
+}).join("");
+var activeExtras={};
+$("extras").addEventListener("click",function(e){
+ var b=e.target.closest(".extra");if(!b)return;
+ var id=b.dataset.id;activeExtras[id]=!activeExtras[id];
+ b.classList.toggle("on",activeExtras[id]);b.setAttribute("aria-pressed",activeExtras[id]);
+ update();
+});
+
+/* dates default: today +2 */
+function fmt(d){return d.toISOString().slice(0,10)}
+var today=new Date(),plus=new Date(Date.now()+2*864e5);
+["qFrom","bFrom"].forEach(function(id){$(id).value=fmt(today);$(id).min=fmt(today)});
+["qTo","bTo"].forEach(function(id){$(id).value=fmt(plus);$(id).min=fmt(today)});
+
+function carById(id){return CARS.find(function(c){return c.id===id})||CARS[0]}
+function days(){
+ var a=new Date($("bFrom").value),b=new Date($("bTo").value);
+ var d=Math.round((b-a)/864e5);return isNaN(d)||d<1?1:d;
+}
+function pretty(v){var d=new Date(v);return isNaN(d)?"—":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function totals(){
+ var c=carById($("bCar").value),d=days();
+ var ex=EXTRAS.filter(function(x){return activeExtras[x.id]});
+ var exTotal=ex.reduce(function(s,x){return s+(x.id==="driver"?x.price*d:x.price)},0);
+ return {car:c,days:d,extras:ex,exTotal:exTotal,total:c.price*d+exTotal};
+}
+function update(){
+ var t=totals();
+ $("sCar").textContent=t.car.name+" · "+$("bCity").value;
+ $("sFrom").textContent=pretty($("bFrom").value);
+ $("sTo").textContent=pretty($("bTo").value);
+ $("sDays").textContent=t.days+(t.days===1?" day":" days");
+ $("sRate").textContent=rs(t.car.price);
+ $("sExtras").textContent=rs(t.exTotal);
+ $("sDeposit").textContent=rs(t.car.deposit);
+ $("sTotal").textContent=rs(t.total);
+}
+["bCar","bCity","bFrom","bTo"].forEach(function(id){$(id).addEventListener("change",update)});
+
+/* rent buttons + quick form */
+document.querySelectorAll(".rent").forEach(function(b){
+ b.addEventListener("click",function(){
+   $("bCar").value=b.dataset.car;update();
+   document.getElementById("book").scrollIntoView({behavior:"smooth"});
+ });
+});
+$("quickForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ $("bCar").value=$("qCar").value;$("bFrom").value=$("qFrom").value;$("bTo").value=$("qTo").value;
+ update();document.getElementById("book").scrollIntoView({behavior:"smooth"});
+});
+
+/* copy slip */
+$("sendBtn").addEventListener("click",function(){
+ var t=totals();
+ var name=$("bName").value.trim()||"(name not given)";
+ var phone=$("bPhone").value.trim()||"(phone not given)";
+ var text="VELOCITY CAR RENTAL — BOOKING\n"+
+ "Name: "+name+"\nPhone: "+phone+"\nCar: "+t.car.name+"\nPickup city: "+$("bCity").value+
+ "\nPickup: "+pretty($("bFrom").value)+"\nReturn: "+pretty($("bTo").value)+
+ "\nDuration: "+t.days+" day(s)\nExtras: "+(t.extras.length?t.extras.map(function(x){return x.name}).join(", "):"None")+
+ "\nTotal: "+rs(t.total)+"\nRefundable deposit: "+rs(t.car.deposit);
+ function done(){var toast=$("toast");toast.classList.add("show");setTimeout(function(){toast.classList.remove("show")},3400)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done)}else{done()}
+});
+
+/* nav + reveal */
+$("burger").addEventListener("click",function(){$("links").classList.toggle("open")});
+document.querySelectorAll("#links a").forEach(function(a){a.addEventListener("click",function(){$("links").classList.remove("open")})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+update();
+</script>
+</body>
+</html>
